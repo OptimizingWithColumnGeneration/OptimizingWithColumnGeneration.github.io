@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,114 +19,11 @@
     <meta name="citation_publication_date" content="2026">
     <meta name="citation_isbn" content="9798173027702">
 
-    <!-- Additional metadata -->
     <meta name="description" content="Optimizing with Column Generation: Advanced Branch-Cut-and-Price Algorithms, by Eduardo Uchoa, Artur Pessoa and Lorenza Moreno.">
-</head>
 
-<body>
-
-    <main class="content-wrapper">
-
-        <div class="book-cover-wrapper">
-            <img src="book_cover.png"
-                 alt="Optimizing with Column Generation"
-                 class="book-cover">
-        </div>
-
-        <div class="sections-wrapper">
-
-            <!-- PART I -->
-            <section id="download">
-
-                <h2>Part I</h2>
-
-                <a class="btn"
-                   href="OptimizingWithColumnGeneration.pdf"
-                   download>
-                    Download PDF
-                </a>
-
-                <!-- BIBTEX DROPDOWN -->
-                <details class="citation-dropdown">
-
-                    <summary class="btn">
-                        Cite (BibTeX)
-                    </summary>
-
-                    <div class="citation-content">
-
-                        <pre id="bibtex-text">@book{uchoa2026optimizing,
-    title     = {Optimizing with Column Generation:
-                 Advanced Branch-Cut-and-Price Algorithms},
-    author    = {Uchoa, Eduardo and Pessoa, Artur and Moreno, Lorenza},
-    year      = {2026},
-    isbn      = {9798173027702}
-}</pre>
-
-                        <button class="btn"
-                                type="button"
-                                onclick="copyBibtex()">
-                            Copy to clipboard
-                        </button>
-
-                        <span id="copy-message"
-                              role="status"
-                              aria-live="polite"></span>
-
-                    </div>
-
-                </details>
-
-                <!-- AMAZON -->
-                <a class="btn"
-                   href="https://www.amazon.com/dp/B0HL5196KB"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Buy printed edition on Amazon
-                </a>
-
-            </section>
-
-
-            <!-- AUTHORS -->
-            <section id="authors">
-
-                <h2>About the authors</h2>
-
-                <a class="btn" href="bios.html">
-                    Short bios
-                </a>
-
-            </section>
-
-
-            <!-- DISCUSSION -->
-            <section id="issues">
-
-                <h2>Interact with other readers</h2>
-
-                <a class="btn"
-                   href="https://github.com/OptimizingWithColumnGeneration/OptimizingWithColumnGeneration.github.io/discussions"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Community forum
-                </a>
-
-            </section>
-
-        </div>
-
-    </main>
-
-
-    <!-- FOOTER -->
-    <footer>
-        <p>&copy; 2026 Optimizing with Column Generation. All rights reserved.</p>
-    </footer>
-
-
-    <!-- CSS FOR BIBTEX DROPDOWN -->
     <style>
+
+        /* BibTeX dropdown */
 
         .citation-dropdown {
             display: inline-block;
@@ -154,6 +52,7 @@
             border: 1px solid #ddd;
             border-radius: 8px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            box-sizing: border-box;
         }
 
         .citation-content pre {
@@ -166,11 +65,33 @@
             border-radius: 5px;
             color: #333;
             overflow-x: auto;
+            margin-top: 25px;
         }
 
         .citation-content button {
             cursor: pointer;
         }
+
+        /* Close button */
+
+        .citation-close {
+            position: absolute;
+            top: 5px;
+            right: 8px;
+            border: none;
+            background: transparent;
+            font-size: 24px;
+            line-height: 1;
+            cursor: pointer;
+            color: #666;
+            padding: 4px 8px;
+        }
+
+        .citation-close:hover {
+            color: #000;
+        }
+
+        /* Copy confirmation */
 
         #copy-message {
             display: block;
@@ -181,9 +102,146 @@
 
     </style>
 
+</head>
 
-    <!-- JAVASCRIPT: COPY BIBTEX -->
+<body>
+
+    <main class="content-wrapper">
+
+        <!-- Book cover -->
+
+        <div class="book-cover-wrapper">
+
+            <img src="book_cover.png"
+                 alt="Optimizing with Column Generation"
+                 class="book-cover">
+
+        </div>
+
+
+        <div class="sections-wrapper">
+
+            <!-- PART I -->
+
+            <section id="download">
+
+                <h2>Part I</h2>
+
+                <a class="btn"
+                   href="OptimizingWithColumnGeneration.pdf"
+                   download>
+                    Download PDF
+                </a>
+
+
+                <!-- BIBTEX DROPDOWN -->
+
+                <details class="citation-dropdown">
+
+                    <summary class="btn">
+                        Cite (BibTeX)
+                    </summary>
+
+                    <div class="citation-content">
+
+                        <!-- Close button -->
+
+                        <button class="citation-close"
+                                type="button"
+                                onclick="closeBibtex()"
+                                aria-label="Close citation">
+                            &times;
+                        </button>
+
+
+                        <!-- BibTeX reference -->
+
+                        <pre id="bibtex-text">@book{uchoa2026optimizing,
+    title     = {Optimizing with Column Generation:
+                 Advanced Branch-Cut-and-Price Algorithms},
+    author    = {Uchoa, Eduardo and Pessoa, Artur and Moreno, Lorenza},
+    year      = {2026},
+    isbn      = {9798173027702}
+}</pre>
+
+
+                        <!-- Copy button -->
+
+                        <button class="btn"
+                                type="button"
+                                onclick="copyBibtex()">
+                            Copy to clipboard
+                        </button>
+
+                        <span id="copy-message"
+                              role="status"
+                              aria-live="polite">
+                        </span>
+
+                    </div>
+
+                </details>
+
+
+                <!-- AMAZON -->
+
+                <a class="btn"
+                   href="https://www.amazon.com/dp/B0HL5196KB"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Printed edition
+                </a>
+
+            </section>
+
+
+            <!-- AUTHORS -->
+
+            <section id="authors">
+
+                <h2>About the authors</h2>
+
+                <a class="btn" href="bios.html">
+                    Short bios
+                </a>
+
+            </section>
+
+
+            <!-- COMMUNITY FORUM -->
+
+            <section id="issues">
+
+                <h2>Interact with other readers</h2>
+
+                <a class="btn"
+                   href="https://github.com/OptimizingWithColumnGeneration/OptimizingWithColumnGeneration.github.io/discussions"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Community forum
+                </a>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>&copy; 2026 Optimizing with Column Generation. All rights reserved.</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
     <script>
+
+        // Copy BibTeX and close dropdown
 
         async function copyBibtex() {
 
@@ -194,11 +252,16 @@
             const message = document
                 .getElementById("copy-message");
 
+            const dropdown = document
+                .querySelector(".citation-dropdown");
+
             try {
 
                 await navigator.clipboard.writeText(bibtex);
 
                 message.textContent = "BibTeX copied to clipboard!";
+
+                dropdown.open = false;
 
             } catch (err) {
 
@@ -209,7 +272,19 @@
 
         }
 
+
+        // Close dropdown without copying
+
+        function closeBibtex() {
+
+            document
+                .querySelector(".citation-dropdown")
+                .open = false;
+
+        }
+
     </script>
 
 </body>
+
 </html>
