@@ -1,35 +1,215 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Optimizing with Column Generation</title>
+
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+
+    <!-- Bibliographic metadata -->
+    <meta name="citation_title" content="Optimizing with Column Generation: Advanced Branch-Cut-and-Price Algorithms">
+    <meta name="citation_author" content="Uchoa, Eduardo">
+    <meta name="citation_author" content="Pessoa, Artur">
+    <meta name="citation_author" content="Moreno, Lorenza">
+    <meta name="citation_publication_date" content="2026">
+    <meta name="citation_isbn" content="9798173027702">
+
+    <!-- Additional metadata -->
+    <meta name="description" content="Optimizing with Column Generation: Advanced Branch-Cut-and-Price Algorithms, by Eduardo Uchoa, Artur Pessoa and Lorenza Moreno.">
 </head>
+
 <body>
+
     <main class="content-wrapper">
+
         <div class="book-cover-wrapper">
-            <img src="book_cover.png" alt="Optimizing with Column Generation" class="book-cover">
+            <img src="book_cover.png"
+                 alt="Optimizing with Column Generation"
+                 class="book-cover">
         </div>
+
         <div class="sections-wrapper">
+
+            <!-- PART I -->
             <section id="download">
+
                 <h2>Part I</h2>
-                <a class="btn" href="OptimizingWithColumnGeneration.pdf" download>Download PDF</a>
-                <a class="btn" href="OptimizingWithColumnGeneration.bib" download>Cite (bibtex)</a>
+
+                <a class="btn"
+                   href="OptimizingWithColumnGeneration.pdf"
+                   download>
+                    Download PDF
+                </a>
+
+                <!-- BIBTEX DROPDOWN -->
+                <details class="citation-dropdown">
+
+                    <summary class="btn">
+                        Cite (BibTeX)
+                    </summary>
+
+                    <div class="citation-content">
+
+                        <pre id="bibtex-text">@book{uchoa2026optimizing,
+    title     = {Optimizing with Column Generation:
+                 Advanced Branch-Cut-and-Price Algorithms},
+    author    = {Uchoa, Eduardo and Pessoa, Artur and Moreno, Lorenza},
+    year      = {2026},
+    isbn      = {9798173027702}
+}</pre>
+
+                        <button class="btn"
+                                type="button"
+                                onclick="copyBibtex()">
+                            Copy to clipboard
+                        </button>
+
+                        <span id="copy-message"
+                              role="status"
+                              aria-live="polite"></span>
+
+                    </div>
+
+                </details>
+
+                <!-- AMAZON -->
+                <a class="btn"
+                   href="https://www.amazon.com/dp/B0HL5196KB"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Buy printed edition on Amazon
+                </a>
+
             </section>
+
+
+            <!-- AUTHORS -->
             <section id="authors">
+
                 <h2>About the authors</h2>
-                <a class="btn" href="bios.html">Short bios</a>
+
+                <a class="btn" href="bios.html">
+                    Short bios
+                </a>
+
             </section>
+
+
+            <!-- DISCUSSION -->
             <section id="issues">
+
                 <h2>Interact with other readers</h2>
-                <a class="btn" href="https://github.com/OptimizingWithColumnGeneration/OptimizingWithColumnGeneration.github.io/discussions"  target="_blank">Community forum</a>
+
+                <a class="btn"
+                   href="https://github.com/OptimizingWithColumnGeneration/OptimizingWithColumnGeneration.github.io/discussions"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Community forum
+                </a>
+
             </section>
+
         </div>
+
     </main>
+
+
+    <!-- FOOTER -->
     <footer>
-        <p>&copy; 2024 Optimizing with Column Generation. All rights reserved.</p>
+        <p>&copy; 2026 Optimizing with Column Generation. All rights reserved.</p>
     </footer>
+
+
+    <!-- CSS FOR BIBTEX DROPDOWN -->
+    <style>
+
+        .citation-dropdown {
+            display: inline-block;
+            position: relative;
+        }
+
+        .citation-dropdown summary {
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .citation-dropdown summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .citation-content {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            z-index: 100;
+            width: 420px;
+            max-width: 85vw;
+            padding: 15px;
+            margin-top: 8px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .citation-content pre {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            font-size: 12px;
+            line-height: 1.5;
+            padding: 12px;
+            background: #f5f5f5;
+            border-radius: 5px;
+            color: #333;
+            overflow-x: auto;
+        }
+
+        .citation-content button {
+            cursor: pointer;
+        }
+
+        #copy-message {
+            display: block;
+            margin-top: 8px;
+            font-size: 12px;
+            color: #22863a;
+        }
+
+    </style>
+
+
+    <!-- JAVASCRIPT: COPY BIBTEX -->
+    <script>
+
+        async function copyBibtex() {
+
+            const bibtex = document
+                .getElementById("bibtex-text")
+                .textContent;
+
+            const message = document
+                .getElementById("copy-message");
+
+            try {
+
+                await navigator.clipboard.writeText(bibtex);
+
+                message.textContent = "BibTeX copied to clipboard!";
+
+            } catch (err) {
+
+                message.textContent =
+                    "Unable to copy. Please select and copy the text manually.";
+
+            }
+
+        }
+
+    </script>
+
 </body>
 </html>
